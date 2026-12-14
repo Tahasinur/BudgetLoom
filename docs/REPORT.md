@@ -1,4 +1,4 @@
-# FinSight AI: method, results and limits
+# BudgetLoom AI: method, results and limits
 
 Educational project. Nothing here is financial advice. Every number is produced by `python -m ml.train`
 and stored in `artifacts/`; the same numbers are shown in the admin **Model Lab** and in

@@ -16,7 +16,7 @@ export const PAGE_LOADERS: Record<string, Loader> = {
   budget: () => import("./pages/BudgetHelper").then((m) => ({ default: m.BudgetHelper })),
   rules: () => import("./pages/MoneyRules").then((m) => ({ default: m.MoneyRules })),
   goals: () => import("./pages/Goals").then((m) => ({ default: m.Goals })),
-  ai: () => import("./pages/FinSightAI").then((m) => ({ default: m.FinSightAI })),
+  ai: () => import("./pages/BudgetLoomAI").then((m) => ({ default: m.BudgetLoomAI })),
   settings: () => import("./pages/Settings").then((m) => ({ default: m.Settings })),
   profile: () => import("./pages/Profile").then((m) => ({ default: m.Profile })),
   admin: () => import("./pages/AdminConsole").then((m) => ({ default: m.AdminConsole })),

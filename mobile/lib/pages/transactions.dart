@@ -120,7 +120,7 @@ class _TransactionsPageState extends State<TransactionsPage> {
                       const SizedBox(width: 10),
                       Expanded(
                         child: OutlinedButton.icon(
-                          onPressed: () => downloadAndSave(context, path: '/transactions/export', fileName: 'finsight_transactions.csv', mimeType: 'text/csv'),
+                          onPressed: () => downloadAndSave(context, path: '/transactions/export', fileName: 'budgetloom_transactions.csv', mimeType: 'text/csv'),
                           icon: const Icon(Icons.download),
                           label: const Text('Export CSV'),
                         ),
@@ -436,14 +436,14 @@ class _ImportScreenState extends State<_ImportScreen> {
       appBar: AppBar(title: const Text('Import transactions')),
       body: PageList(children: [
         const PageIntro(
-          'Upload a CSV to append rows to your ledger. Standard FinSight files (date, type, category, amount, description) import directly; other bank exports can be mapped.',
+          'Upload a CSV to append rows to your ledger. Standard BudgetLoom files (date, type, category, amount, description) import directly; other bank exports can be mapped.',
         ),
         OutlinedButton.icon(onPressed: _busy ? null : _pick, icon: const Icon(Icons.folder_open), label: Text(_name ?? 'Choose a CSV file')),
         if (_busy && info == null) const Padding(padding: EdgeInsets.all(24), child: LoadingView(label: 'Reading the file…')),
         if (_error != null) Notice(_error!, kind: NoticeKind.error),
-        if (info != null && info['standard'] == true) Notice('Standard FinSight format detected · ${count(rows)} rows.', kind: NoticeKind.success),
+        if (info != null && info['standard'] == true) Notice('Standard BudgetLoom format detected · ${count(rows)} rows.', kind: NoticeKind.success),
         if (info != null && info['standard'] != true) ...[
-          Notice('Custom format detected (${count(rows)} rows). Match your columns to FinSight fields:'),
+          Notice('Custom format detected (${count(rows)} rows). Match your columns to BudgetLoom fields:'),
           const Gap(),
           for (final key in _fieldLabels.keys)
             Dropdown<String>(

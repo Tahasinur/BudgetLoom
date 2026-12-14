@@ -1,6 +1,6 @@
 # Datasets
 
-FinSight AI trains and evaluates its models on five public datasets. Each one has
+BudgetLoom AI trains and evaluates its models on five public datasets. Each one has
 a single job; they describe different people, so they are **never merged** into
 one table. Raw files live in `data/raw/` and derived files in `data/processed/`.
 Both folders are git-ignored; the loaders download files on first use and check
@@ -62,7 +62,7 @@ accepts the original 1999 `.asc` files.
 - 6,567 transactions from one anonymised UK retail bank customer, July 2015 to
   July 2022: date, bank transaction type, description, debit/credit, balance and
   a hand-assigned category.
-- 3,797 rows (58%) carry a category with an equivalent in FinSight's label set;
+- 3,797 rows (58%) carry a category with an equivalent in BudgetLoom's label set;
   the rest (savings, cash, transfers, payments to people) are left out of scoring.
 - Excel stored dates with day ≤ 12 as real dates with day and month swapped; the
   loader swaps them back and checks the result runs in transaction order.
@@ -76,7 +76,7 @@ accepts the original 1999 `.asc` files.
 
 - 68,000 descriptions in real US bank-statement formats with real merchant names,
   17 categories; the transactions themselves are generated.
-- Mapped onto FinSight's 10 categories; "Transfer" rows are dropped (64,000 kept).
+- Mapped onto BudgetLoom's 10 categories; "Transfer" rows are dropped (64,000 kept).
 - Train/test split is grouped by merchant so no merchant appears on both sides.
   A random split scores ~99.9% accuracy purely by memorising merchant names; a
   merchant-grouped split scores ~93.5%; the real MoneyData set ~64.5%.

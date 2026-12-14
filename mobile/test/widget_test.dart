@@ -1,5 +1,5 @@
-import 'package:finsight_mobile/api/client.dart';
-import 'package:finsight_mobile/screens/login_screen.dart';
+import 'package:budgetloom_mobile/api/client.dart';
+import 'package:budgetloom_mobile/screens/login_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -10,7 +10,7 @@ void main() {
       home: LoginScreen(api: ApiClient(), onSignedIn: (_) => signedIn = true),
     ));
 
-    expect(find.text('FinSight'), findsOneWidget);
+    expect(find.text('BudgetLoom'), findsOneWidget);
     expect(find.text('Server: ${ApiClient.defaultServer}'), findsOneWidget);
 
     await tester.tap(find.widgetWithText(FilledButton, 'Sign in'));
@@ -30,7 +30,7 @@ void main() {
 
   testWidgets('register mode asks for a name and a matching password', (tester) async {
     await tester.pumpWidget(MaterialApp(home: LoginScreen(api: ApiClient(), onSignedIn: (_) {})));
-    await tester.tap(find.text('New to FinSight? Create an account'));
+    await tester.tap(find.text('New to BudgetLoom? Create an account'));
     await tester.pump();
     expect(find.widgetWithText(TextFormField, 'Display name'), findsOneWidget);
     expect(find.widgetWithText(TextFormField, 'Confirm password'), findsOneWidget);

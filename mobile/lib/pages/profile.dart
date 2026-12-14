@@ -195,7 +195,7 @@ class _ProfileBodyState extends State<_ProfileBody> {
       ]),
       const SectionTitle('Export my data'),
       OutlinedButton.icon(
-        onPressed: () => downloadAndSave(context, path: '/settings/export', fileName: 'finsight_my_data.zip', mimeType: 'application/zip'),
+        onPressed: () => downloadAndSave(context, path: '/settings/export', fileName: 'budgetloom_my_data.zip', mimeType: 'application/zip'),
         icon: const Icon(Icons.download),
         label: const Text('Download profile, goals, preferences and ledger'),
       ),

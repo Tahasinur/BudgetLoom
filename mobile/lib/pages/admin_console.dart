@@ -94,7 +94,7 @@ class AdminConsolePage extends StatelessWidget {
               FilledButton(onPressed: () => _copyExample(context), child: const Text('Copy to my ledger')),
               const Gap(8),
               OutlinedButton.icon(
-                onPressed: () => downloadAndSave(context, path: '/admin/example.csv', fileName: 'finsight_example_transactions.csv', mimeType: 'text/csv'),
+                onPressed: () => downloadAndSave(context, path: '/admin/example.csv', fileName: 'budgetloom_example_transactions.csv', mimeType: 'text/csv'),
                 icon: const Icon(Icons.download),
                 label: const Text('Download'),
               ),
@@ -108,7 +108,7 @@ class AdminConsolePage extends StatelessWidget {
             children: [
               if (syntheticRows != null)
                 OutlinedButton.icon(
-                  onPressed: () => downloadAndSave(context, path: '/admin/synthetic.csv', fileName: 'finsight_synthetic_purchases.csv', mimeType: 'text/csv'),
+                  onPressed: () => downloadAndSave(context, path: '/admin/synthetic.csv', fileName: 'budgetloom_synthetic_purchases.csv', mimeType: 'text/csv'),
                   icon: const Icon(Icons.download),
                   label: const Text('Download synthetic training data'),
                 ),
@@ -117,11 +117,11 @@ class AdminConsolePage extends StatelessWidget {
           const SectionTitle('Admin role setup'),
           const Details(title: 'How to make an account an administrator', children: [
             Muted(
-              'Set FINSIGHT_ADMIN_EMAIL before registering the first administrator, or set it and sign in with that email. '
+              'Set BUDGETLOOM_ADMIN_EMAIL before registering the first administrator, or set it and sign in with that email. '
               'Never expose admin creation in public sign-up.',
             ),
             Gap(8),
-            SelectableText(r"$env:FINSIGHT_ADMIN_EMAIL = 'admin@example.com'", style: TextStyle(fontFamily: 'monospace')),
+            SelectableText(r"$env:BUDGETLOOM_ADMIN_EMAIL = 'admin@example.com'", style: TextStyle(fontFamily: 'monospace')),
           ]),
         ];
       },

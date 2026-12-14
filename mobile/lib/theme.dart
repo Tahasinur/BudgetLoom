@@ -8,7 +8,7 @@ class ThemeController extends ValueNotifier<ThemeMode> {
       : _storage = storage ?? const FlutterSecureStorage(),
         super(ThemeMode.system);
 
-  static const _key = 'finsight_theme';
+  static const _key = 'budgetloom_theme';
   static const labels = {ThemeMode.system: 'System', ThemeMode.light: 'Light', ThemeMode.dark: 'Dark'};
 
   final FlutterSecureStorage _storage;

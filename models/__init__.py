@@ -1,1 +1,1 @@
-"""Algorithm modules reserved for future FinSight AI implementations."""
+"""Algorithm modules reserved for future BudgetLoom AI implementations."""

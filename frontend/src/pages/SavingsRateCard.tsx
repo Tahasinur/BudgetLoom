@@ -11,7 +11,7 @@ import styles from "./SavingsRateCard.module.css";
 export type SavingsPoint = { label: string; month: string; rate: number; income: number; spending: number };
 
 const TARGET = 20; // the common "save 20% of income" rule of thumb
-const STORAGE_KEY = "finsight.overview.savingsOpen";
+const STORAGE_KEY = "budgetloom.overview.savingsOpen";
 
 const pct = (rate: number) => `${Math.round(rate)}%`;
 

@@ -230,10 +230,10 @@ class _SettingsBodyState extends State<_SettingsBody> {
       ),
       InfoCard(
         title: 'Privacy',
-        subtitle: 'FinSight stores your account, goals, preferences and transactions locally. It does not connect to banks or send transactions to a cloud service.',
+        subtitle: 'BudgetLoom stores your account, goals, preferences and transactions locally. It does not connect to banks or send transactions to a cloud service.',
         children: [
           OutlinedButton.icon(
-            onPressed: () => downloadAndSave(context, path: '/settings/export', fileName: 'finsight_my_data.zip', mimeType: 'application/zip'),
+            onPressed: () => downloadAndSave(context, path: '/settings/export', fileName: 'budgetloom_my_data.zip', mimeType: 'application/zip'),
             icon: const Icon(Icons.download),
             label: const Text('Export my data'),
           ),

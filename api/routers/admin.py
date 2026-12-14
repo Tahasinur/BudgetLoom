@@ -80,7 +80,7 @@ def example_csv(session: Session = Depends(admin_session)) -> Response:
     return Response(
         DEFAULT_DATA_PATH.read_bytes(),
         media_type="text/csv",
-        headers={"Content-Disposition": 'attachment; filename="finsight_example_transactions.csv"'},
+        headers={"Content-Disposition": 'attachment; filename="budgetloom_example_transactions.csv"'},
     )
 
 

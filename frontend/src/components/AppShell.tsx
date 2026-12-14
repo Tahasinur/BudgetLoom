@@ -17,7 +17,7 @@ const ACCOUNT_SECTIONS = new Set(["Account", "Admin"]);
 
 function Brand() {
   return (
-    <NavLink to="/overview" className={styles.brand} aria-label="FinSight AI home">
+    <NavLink to="/overview" className={styles.brand} aria-label="BudgetLoom AI home">
       <svg className={styles.logo} viewBox="0 0 32 32" aria-hidden="true">
         <defs>
           <linearGradient id="fs-logo" x1="0" y1="0" x2="1" y2="1">
@@ -30,7 +30,7 @@ function Brand() {
         <circle cx="24" cy="12" r="2.2" fill="#fff" />
       </svg>
       <span className={styles.brandName}>
-        FinSight<span> AI</span>
+        BudgetLoom<span> AI</span>
       </span>
     </NavLink>
   );

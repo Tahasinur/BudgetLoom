@@ -1,4 +1,4 @@
-/* FinSight design tokens + base element styles. Component styles live in CSS modules.
+/* BudgetLoom design tokens + base element styles. Component styles live in CSS modules.
    Look: soft neutral frame, white cards, black pill actions, hatched data marks, colour only where data lives. */
 :root {
   /* Brand (emerald) — accents, positive values, focus of attention. */

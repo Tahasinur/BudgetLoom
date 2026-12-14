@@ -27,7 +27,7 @@ def code(text: str):
 CELLS = [
     md(
         """
-# FinSight AI: model report
+# BudgetLoom AI: model report
 
 Every number below is read from `artifacts/`, which `python -m ml.train` writes. Nothing is trained here,
 so the notebook runs top to bottom in a few seconds. Run the training script first if a file is missing.

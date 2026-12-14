@@ -2,7 +2,7 @@
 
 A developer lists accounts in a git-ignored JSON file (``LOCAL_TEST_ACCOUNTS.json`` in the repo root):
 
-    [{"email": "qa.tester@finsight.test", "display_name": "QA Tester",
+    [{"email": "qa.tester@budgetloom.test", "display_name": "QA Tester",
       "password": "...", "sample_transactions": true}]
 
 On startup each listed account is created if it is missing, and an account that asks for
@@ -56,7 +56,7 @@ def _reconcile_existing_account(user_id: str, account: dict, db_path: str | Path
 
 def sample_ledger(today: date, months: int = 6) -> list[dict]:
     """About six months of plausible income and spending ending today, the same for a given date."""
-    rng = random.Random(f"finsight-sample-{today.isoformat()}")
+    rng = random.Random(f"budgetloom-sample-{today.isoformat()}")
     first_month = _shift_month(today.replace(day=1), -(months - 1))
     rows: list[dict] = []
 

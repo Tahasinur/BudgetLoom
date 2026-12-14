@@ -9,21 +9,21 @@ import 'theme.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await themeController.load();
-  runApp(FinSightApp(api: ApiClient()));
+  runApp(BudgetLoomApp(api: ApiClient()));
 }
 
-class FinSightApp extends StatefulWidget {
-  const FinSightApp({super.key, required this.api});
+class BudgetLoomApp extends StatefulWidget {
+  const BudgetLoomApp({super.key, required this.api});
 
   final ApiClient api;
 
   @override
-  State<FinSightApp> createState() => _FinSightAppState();
+  State<BudgetLoomApp> createState() => _BudgetLoomAppState();
 }
 
 enum _Stage { starting, signedOut, signedIn }
 
-class _FinSightAppState extends State<FinSightApp> {
+class _BudgetLoomAppState extends State<BudgetLoomApp> {
   _Stage _stage = _Stage.starting;
   User? _user;
 
@@ -60,7 +60,7 @@ class _FinSightAppState extends State<FinSightApp> {
       valueListenable: themeController,
       builder: (context, mode, _) => MaterialApp(
         themeMode: mode,
-        title: 'FinSight',
+        title: 'BudgetLoom',
         debugShowCheckedModeBanner: false,
         theme: ThemeData(colorSchemeSeed: seed, useMaterial3: true),
         darkTheme: ThemeData(colorSchemeSeed: seed, brightness: Brightness.dark, useMaterial3: true),

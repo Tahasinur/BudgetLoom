@@ -1,1 +1,1 @@
-"""Shared data and presentation utilities for FinSight AI."""
+"""Shared data and presentation utilities for BudgetLoom AI."""

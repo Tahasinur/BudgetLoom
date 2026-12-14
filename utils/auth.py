@@ -24,6 +24,7 @@ import pandas as pd
 from PIL import Image, ImageOps
 
 
+from utils.env import env_setting  # noqa: E402
 from utils.paths import AUTH_DB_PATH  # noqa: E402  (single source for the DB location)
 PASSWORD_ITERATIONS = 310_000
 MAX_AVATAR_BYTES = 5 * 1024 * 1024
@@ -358,7 +359,7 @@ def register_user(
     user_id = str(uuid4())
     salt = secrets.token_bytes(16)
     password_hash = _hash_password(password, salt)
-    bootstrap_email = os.environ.get("FINSIGHT_ADMIN_EMAIL", "").strip().casefold()
+    bootstrap_email = env_setting("ADMIN_EMAIL").casefold()
     role = "admin" if bootstrap_email and normalized_email == bootstrap_email else "user"
     path = Path(db_path)
     initialize_auth_store(path)
@@ -408,7 +409,7 @@ def authenticate_user(email: str, password: str, db_path: str | Path = AUTH_DB_P
     # Clear attempts on successful authentication
     clear_login_attempts(normalized_email, path)
 
-    bootstrap_email = os.environ.get("FINSIGHT_ADMIN_EMAIL", "").strip().casefold()
+    bootstrap_email = env_setting("ADMIN_EMAIL").casefold()
     if bootstrap_email and normalized_email == bootstrap_email and row["role"] != "admin":
         with _connect(path) as connection:
             connection.execute("UPDATE users SET role = 'admin' WHERE user_id = ?", (row["user_id"],))

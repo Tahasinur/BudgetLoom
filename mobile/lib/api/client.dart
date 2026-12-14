@@ -1,4 +1,4 @@
-// HTTP client for the FinSight FastAPI backend.
+// HTTP client for the BudgetLoom FastAPI backend.
 //
 // Signs in with POST /api/auth/token and sends the token as
 // `Authorization: Bearer <token>` on every request. The token and the server
@@ -37,8 +37,8 @@ class ApiClient {
 
   /// Android emulator's address for the host machine's localhost.
   static const defaultServer = 'http://10.0.2.2:8000';
-  static const _tokenKey = 'finsight_token';
-  static const _serverKey = 'finsight_server';
+  static const _tokenKey = 'budgetloom_token';
+  static const _serverKey = 'budgetloom_server';
   static const _timeout = Duration(seconds: 30);
 
   final FlutterSecureStorage _storage;
@@ -145,9 +145,9 @@ class ApiClient {
     try {
       return await http.Response.fromStream(await _http.send(request).timeout(_timeout));
     } on TimeoutException {
-      throw ApiException(0, "The FinSight server at $server didn't answer in time.");
+      throw ApiException(0, "The BudgetLoom server at $server didn't answer in time.");
     } catch (_) {
-      throw ApiException(0, "Can't reach the FinSight server at $server. Check the address and that the API is running.");
+      throw ApiException(0, "Can't reach the BudgetLoom server at $server. Check the address and that the API is running.");
     }
   }
 

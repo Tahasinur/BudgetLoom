@@ -1,9 +1,9 @@
-# FinSight mobile (Flutter)
+# BudgetLoom mobile (Flutter)
 
-An Android app for the FinSight FastAPI backend, with the same pages as the web app. Pages are grouped in a navigation drawer:
+An Android app for the BudgetLoom FastAPI backend, with the same pages as the web app. Pages are grouped in a navigation drawer:
 - **Workspace:** Overview (Month / 30 days / Year), Transactions (search, filter, add, edit, delete, CSV import with column mapping, CSV export), Clean My Data
 - **Insights:** Spending Profile, Risk Score, Unusual Transactions, Smart Categorization
-- **Plan:** Should I Buy This?, Budget Helper, Money Rules, Goals, FinSight AI
+- **Plan:** Should I Buy This?, Budget Helper, Money Rules, Goals, BudgetLoom AI
 - **Account:** Settings, Profile (name, picture, starting balance, password, data export)
 - **Admin only:** Admin Console, Model Evaluation
 

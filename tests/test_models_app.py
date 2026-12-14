@@ -115,7 +115,7 @@ def _client(tmp_path, artifacts_dir):
     return TestClient(create_app(settings))
 
 
-def _register(client, email="a@finsight.test"):
+def _register(client, email="a@budgetloom.test"):
     assert client.post("/api/auth/register", json={"email": email, "display_name": "A", "password": PASSWORD}).status_code == 201
 
 
@@ -162,12 +162,12 @@ def test_categories_and_unusual_flags_use_the_saved_models(tmp_path, artifacts):
 
 
 def test_model_lab_is_admin_only(tmp_path, artifacts, monkeypatch):
-    monkeypatch.setenv("FINSIGHT_ADMIN_EMAIL", "boss@finsight.test")
+    monkeypatch.setenv("BUDGETLOOM_ADMIN_EMAIL", "boss@budgetloom.test")
     with _client(tmp_path, artifacts) as client:
         _register(client)
         assert client.get("/api/admin/model-lab").status_code == 403
         client.post("/api/auth/logout")
-        _register(client, "boss@finsight.test")
+        _register(client, "boss@budgetloom.test")
         lab = client.get("/api/admin/model-lab").json()
         assert lab["risk"]["quick"] and lab["categorizer"]["real_test"] is None and lab["anomaly"]["evaluation"]
         assert lab["clustering"] is None
@@ -179,9 +179,9 @@ def test_sessions_are_revoked_server_side(tmp_path):
     app_client = _client(tmp_path, tmp_path / "none")
     with app_client as first:
         _register(first)
-        stolen = first.cookies.get("finsight_session")
+        stolen = first.cookies.get("budgetloom_session")
         second = TestClient(first.app)
-        assert second.post("/api/auth/login", json={"email": "a@finsight.test", "password": PASSWORD}).status_code == 200
+        assert second.post("/api/auth/login", json={"email": "a@budgetloom.test", "password": PASSWORD}).status_code == 200
 
         # Changing the password signs out every other device but not this one.
         assert first.post("/api/profile/password", json={"current_password": PASSWORD, "new_password": PASSWORD + "!"}).status_code == 204
@@ -191,7 +191,7 @@ def test_sessions_are_revoked_server_side(tmp_path):
         # A copied cookie stops working after sign-out.
         assert first.post("/api/auth/logout").status_code == 204
         replay = TestClient(first.app)
-        replay.cookies.set("finsight_session", stolen)
+        replay.cookies.set("budgetloom_session", stolen)
         assert replay.get("/api/auth/me").status_code == 401
 
 
@@ -212,12 +212,12 @@ def test_clearing_data_never_opens_the_default_database(tmp_path, monkeypatch):
 
 
 def test_figures_are_admin_only_and_cannot_escape_their_folder(tmp_path, artifacts, monkeypatch):
-    monkeypatch.setenv("FINSIGHT_ADMIN_EMAIL", "boss@finsight.test")
+    monkeypatch.setenv("BUDGETLOOM_ADMIN_EMAIL", "boss@budgetloom.test")
     with _client(tmp_path, artifacts) as client:
         _register(client)
         assert client.get("/api/admin/figures/risk/roc.png").status_code == 403
         client.post("/api/auth/logout")
-        _register(client, "boss@finsight.test")
+        _register(client, "boss@budgetloom.test")
         ok = client.get("/api/admin/figures/risk/roc.png")
         assert ok.status_code == 200 and ok.headers["content-type"] == "image/png"
         for bad in ["/api/admin/figures/risk/..%2Fmodel.joblib", "/api/admin/figures/risk/model.joblib", "/api/admin/figures/other/roc.png", "/api/admin/figures/risk/nope.png"]:

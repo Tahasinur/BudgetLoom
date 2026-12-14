@@ -1,7 +1,22 @@
 # Changelog
 
-What has changed in FinSight AI, newest first. Add an entry here with every push.
+What has changed in BudgetLoom AI, newest first. Add an entry here with every push.
 Current status and upcoming work are in [ROADMAP.md](ROADMAP.md).
+
+## 2026-12-14 · Project renamed from FinSight to BudgetLoom
+
+Branch: `integrate/ml-into-app`.
+
+### Changed
+
+- The name is BudgetLoom in the web app, the API, the mobile app, the docs and the tests.
+- Environment variables are now `BUDGETLOOM_*` (for example `BUDGETLOOM_SECRET_KEY`). The old `FINSIGHT_*` names still work when the new ones are not set, and an existing `.finsight_secret` file is still used.
+- Mobile: the Flutter package is `budgetloom_mobile` and the Android application ID is `com.budgetloom.budgetloom_mobile`, so Android installs it as a new app beside the old one.
+- The session cookie, saved theme and other browser and phone storage keys have new names: people sign in again once and choose their theme again.
+- Local test accounts use `@budgetloom.test` emails. Old `@finsight.test` accounts stay in existing databases until removed.
+- Download file names start with `budgetloom_`.
+
+Unchanged: the branch names `FinSight_streamlit` and `FinSight_React+FastApi`, and `docs/FinSight_Phase_A_B_Report.pdf`, a report written under the old name.
 
 ## 2026-12-09 · Roadmap round: Streamlit retired, stronger models, tests, report
 

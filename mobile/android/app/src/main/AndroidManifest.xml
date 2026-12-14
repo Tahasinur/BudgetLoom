@@ -2,7 +2,7 @@
     <uses-permission android:name="android.permission.INTERNET"/>
     <!-- usesCleartextTraffic: the dev API is plain http on the LAN. Use https before shipping a release. -->
     <application
-        android:label="FinSight"
+        android:label="BudgetLoom"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:usesCleartextTraffic="true">

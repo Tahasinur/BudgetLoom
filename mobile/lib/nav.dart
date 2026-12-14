@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'pages/admin_console.dart';
 import 'pages/budget_helper.dart';
 import 'pages/clean_my_data.dart';
-import 'pages/finsight_ai.dart';
+import 'pages/budgetloom_ai.dart';
 import 'pages/goals.dart';
 import 'pages/model_evaluation.dart';
 import 'pages/money_rules.dart';
@@ -42,7 +42,7 @@ final navPages = <NavPage>[
   NavPage('budget', 'Budget Helper', Icons.account_balance_wallet_outlined, 'Plan & decide', (_) => const BudgetHelperPage()),
   NavPage('rules', 'Money Rules', Icons.rule_outlined, 'Plan & decide', (_) => const MoneyRulesPage()),
   NavPage('goals', 'Goals', Icons.flag_outlined, 'Plan & decide', (_) => const GoalsPage()),
-  NavPage('ai', 'FinSight AI', Icons.auto_awesome_outlined, 'FinSight AI', (_) => const FinSightAiPage()),
+  NavPage('ai', 'BudgetLoom AI', Icons.auto_awesome_outlined, 'BudgetLoom AI', (_) => const BudgetLoomAiPage()),
   NavPage('settings', 'Settings', Icons.settings_outlined, 'Account', (_) => const SettingsPage()),
   NavPage('profile', 'Profile', Icons.person_outline, 'Account', (_) => const ProfilePage()),
   NavPage('admin', 'Admin Console', Icons.admin_panel_settings_outlined, 'Admin', (_) => const AdminConsolePage(), adminOnly: true),

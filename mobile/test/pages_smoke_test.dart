@@ -6,11 +6,11 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:finsight_mobile/api/client.dart';
-import 'package:finsight_mobile/api/models.dart';
-import 'package:finsight_mobile/app_scope.dart';
-import 'package:finsight_mobile/nav.dart';
-import 'package:finsight_mobile/theme.dart';
+import 'package:budgetloom_mobile/api/client.dart';
+import 'package:budgetloom_mobile/api/models.dart';
+import 'package:budgetloom_mobile/app_scope.dart';
+import 'package:budgetloom_mobile/nav.dart';
+import 'package:budgetloom_mobile/theme.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -50,7 +50,7 @@ class FixtureApi extends ApiClient {
   Future<Uint8List> download(String path) async => Uint8List(0);
 }
 
-final _admin = User(userId: 'fixture', email: 'admin@finsight.test', displayName: 'Fixture Admin', role: 'admin');
+final _admin = User(userId: 'fixture', email: 'admin@budgetloom.test', displayName: 'Fixture Admin', role: 'admin');
 
 Map<String, dynamic> _state(String name) {
   final all = jsonDecode(File('test/fixtures/api_pages.json').readAsStringSync()) as Map<String, dynamic>;

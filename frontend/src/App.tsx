@@ -25,7 +25,7 @@ function LegacyRedirect() {
 function PageTitle({ slug }: { slug: string }) {
   useEffect(() => {
     const page = pageBySlug(slug);
-    document.title = page ? `${page.label} · FinSight AI` : "FinSight AI";
+    document.title = page ? `${page.label} · BudgetLoom AI` : "BudgetLoom AI";
   }, [slug]);
   return null;
 }
@@ -54,13 +54,13 @@ export function App() {
     }
   }, [me.data, location.pathname, location.search, navigate]);
 
-  if (me.isPending) return <Loading label="Opening FinSight…" />;
+  if (me.isPending) return <Loading label="Opening BudgetLoom…" />;
   if (me.isError) {
     return (
       <div style={{ padding: 32 }}>
         <ErrorState error={me.error} />
         <p style={{ marginTop: 12 }}>
-          FinSight could not reach its server.{" "}
+          BudgetLoom could not reach its server.{" "}
           <button type="button" className={ui.button} onClick={() => me.refetch()} disabled={me.isFetching}>
             {me.isFetching ? "Trying again…" : "Try again"}
           </button>

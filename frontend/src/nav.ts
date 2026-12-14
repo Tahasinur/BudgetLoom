@@ -39,7 +39,7 @@ export const NAV_PAGES: NavPage[] = [
   { slug: "budget", label: "Budget Helper", icon: "wallet", section: "Plan & decide" },
   { slug: "rules", label: "Money Rules", icon: "rules", section: "Plan & decide" },
   { slug: "goals", label: "Goals", icon: "flag", section: "Plan & decide" },
-  { slug: "ai", label: "FinSight AI", icon: "spark", section: "FinSight AI" },
+  { slug: "ai", label: "BudgetLoom AI", icon: "spark", section: "BudgetLoom AI" },
   { slug: "settings", label: "Settings", icon: "gear", section: "Account" },
   { slug: "profile", label: "Profile", icon: "user", section: "Account" },
   { slug: "admin", label: "Admin Console", icon: "shield", section: "Admin", adminOnly: true },

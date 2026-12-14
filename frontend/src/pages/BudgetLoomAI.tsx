@@ -23,7 +23,7 @@ interface Brief {
   actions: { priority: string; source: string; text: string }[];
 }
 
-export function FinSightAI() {
+export function BudgetLoomAI() {
   const query = useQuery({ queryKey: ["ai-brief"], queryFn: () => api.get<Brief>("/ai/brief") });
   if (query.isPending) return <Loading label="Putting your brief together…" />;
   if (query.isError) return <ErrorState error={query.error} />;
@@ -32,7 +32,7 @@ export function FinSightAI() {
 
   return (
     <>
-      <PageHeader title="FinSight AI" caption="Your financial brief: a plain-language summary of your money and the planning tools you have run." />
+      <PageHeader title="BudgetLoom AI" caption="Your financial brief: a plain-language summary of your money and the planning tools you have run." />
       {brief.stale.length > 0 && <Notice kind="warning">Your transactions changed since you last ran {brief.stale.join(", ")}. Run them again to include their results here.</Notice>}
 
       <Section title="Top actions">

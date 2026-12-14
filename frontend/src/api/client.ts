@@ -36,7 +36,7 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
   try {
     response = await fetch(`/api${path}`, init);
   } catch {
-    throw new ApiError(0, "Can't reach the FinSight server. Check that the API is running.");
+    throw new ApiError(0, "Can't reach the BudgetLoom server. Check that the API is running.");
   }
   if (response.status === 204) return undefined as T;
   const text = await response.text();

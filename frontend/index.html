@@ -8,13 +8,13 @@
       // Apply the saved theme before first paint (same key as src/lib/theme.ts).
       (function () {
         var saved = null;
-        try { saved = localStorage.getItem("finsight-theme"); } catch (e) {}
+        try { saved = localStorage.getItem("budgetloom-theme"); } catch (e) {}
         var dark = saved === "dark" || (saved !== "light" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
         document.documentElement.dataset.theme = dark ? "dark" : "light";
         if (dark) document.querySelector('meta[name="theme-color"]').setAttribute("content", "#141416");
       })();
     </script>
-    <title>FinSight AI | Personal Finance</title>
+    <title>BudgetLoom AI | Personal Finance</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

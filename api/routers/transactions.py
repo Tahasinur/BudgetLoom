@@ -111,7 +111,7 @@ def export_csv(session: Session = Depends(current_session)) -> Response:
     return Response(
         frame.to_csv(index=False),
         media_type="text/csv",
-        headers={"Content-Disposition": 'attachment; filename="finsight_transactions.csv"'},
+        headers={"Content-Disposition": 'attachment; filename="budgetloom_transactions.csv"'},
     )
 
 

@@ -1,4 +1,4 @@
-// FinSight AI brief (frontend/src/pages/FinSightAI.tsx).
+// BudgetLoom AI brief (frontend/src/pages/BudgetLoomAI.tsx).
 
 import 'package:material_ui/material_ui.dart';
 
@@ -7,8 +7,8 @@ import '../app_scope.dart';
 import '../format.dart';
 import '../widgets/ui.dart';
 
-class FinSightAiPage extends StatelessWidget {
-  const FinSightAiPage({super.key});
+class BudgetLoomAiPage extends StatelessWidget {
+  const BudgetLoomAiPage({super.key});
 
   @override
   Widget build(BuildContext context) {

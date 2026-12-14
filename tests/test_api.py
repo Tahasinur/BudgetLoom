@@ -20,7 +20,7 @@ def client(tmp_path):
         yield test_client
 
 
-def _register(client: TestClient, email: str = "member@finsight.test") -> dict:
+def _register(client: TestClient, email: str = "member@budgetloom.test") -> dict:
     response = client.post("/api/auth/register", json={"email": email, "display_name": "Test Member", "password": PASSWORD})
     assert response.status_code == 201, response.text
     return response.json()
@@ -34,17 +34,17 @@ def test_requires_sign_in(client):
 def test_register_login_logout(client):
     user = _register(client)
     assert user["role"] == "user"
-    assert client.get("/api/auth/me").json()["email"] == "member@finsight.test"
+    assert client.get("/api/auth/me").json()["email"] == "member@budgetloom.test"
     assert client.post("/api/auth/logout").status_code == 204
     assert client.get("/api/auth/me").status_code == 401
-    assert client.post("/api/auth/login", json={"email": "member@finsight.test", "password": "wrong-password"}).status_code == 401
-    assert client.post("/api/auth/login", json={"email": "member@finsight.test", "password": PASSWORD}).status_code == 200
+    assert client.post("/api/auth/login", json={"email": "member@budgetloom.test", "password": "wrong-password"}).status_code == 401
+    assert client.post("/api/auth/login", json={"email": "member@budgetloom.test", "password": PASSWORD}).status_code == 200
     assert client.get("/api/auth/me").status_code == 200
 
 
 def test_tampered_cookie_rejected(client):
     _register(client)
-    client.cookies.set("finsight_session", "not-a-valid-token")
+    client.cookies.set("budgetloom_session", "not-a-valid-token")
     assert client.get("/api/auth/me").status_code == 401
 
 
@@ -163,8 +163,8 @@ def test_admin_routes_need_admin(client, monkeypatch):
     _register(client)
     assert client.get("/api/admin/console").status_code == 403
     client.post("/api/auth/logout")
-    monkeypatch.setenv("FINSIGHT_ADMIN_EMAIL", "boss@finsight.test")
-    admin = _register(client, "boss@finsight.test")
+    monkeypatch.setenv("BUDGETLOOM_ADMIN_EMAIL", "boss@budgetloom.test")
+    admin = _register(client, "boss@budgetloom.test")
     assert admin["role"] == "admin"
     console = client.get("/api/admin/console").json()
     assert console["stats"]["user_count"] == 2
@@ -205,11 +205,11 @@ def test_mapped_import_with_whole_number_amounts(client):
 
 def test_demo_data_loads_for_two_accounts(client):
     # transaction_id is unique across all accounts, so a second copy of the demo needs fresh ids.
-    _register(client, "first@finsight.test")
+    _register(client, "first@budgetloom.test")
     first = client.post("/api/settings/demo-data")
     assert first.status_code == 200 and first.json()["ledger_rows"] > 0
     client.post("/api/auth/logout")
-    _register(client, "second@finsight.test")
+    _register(client, "second@budgetloom.test")
     second = client.post("/api/settings/demo-data")
     assert second.status_code == 200 and second.json()["ledger_rows"] == first.json()["ledger_rows"]
     assert client.post("/api/settings/demo-data").status_code == 200
@@ -218,11 +218,11 @@ def test_demo_data_loads_for_two_accounts(client):
 def test_bearer_token_sign_in(client):
     _register(client)
     client.cookies.clear()
-    assert client.post("/api/auth/token", json={"email": "member@finsight.test", "password": "wrong-password"}).status_code == 401
-    response = client.post("/api/auth/token", json={"email": "member@finsight.test", "password": PASSWORD})
+    assert client.post("/api/auth/token", json={"email": "member@budgetloom.test", "password": "wrong-password"}).status_code == 401
+    response = client.post("/api/auth/token", json={"email": "member@budgetloom.test", "password": PASSWORD})
     assert response.status_code == 200, response.text
     body = response.json()
-    assert body["token_type"] == "bearer" and body["user"]["email"] == "member@finsight.test"
+    assert body["token_type"] == "bearer" and body["user"]["email"] == "member@budgetloom.test"
     assert "set-cookie" not in response.headers
     headers = {"Authorization": f"Bearer {body['token']}"}
     assert client.get("/api/auth/me", headers=headers).status_code == 200

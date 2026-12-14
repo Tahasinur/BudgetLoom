@@ -222,7 +222,7 @@ def save_transactions(
                 target_user = user_row["user_id"] if user_row else "default-user"
                 connection.execute(
                     "INSERT OR IGNORE INTO users (user_id, email, display_name, password_salt, password_hash) "
-                    "VALUES (?, 'test@finsight.local', 'Test User', X'00', X'00')",
+                    "VALUES (?, 'test@budgetloom.local', 'Test User', X'00', X'00')",
                     (target_user,),
                 )
             connection.execute("DELETE FROM transactions WHERE user_id = ?", (target_user,))
@@ -277,7 +277,7 @@ def add_transaction(
                 target_user = user_row["user_id"] if user_row else "default-user"
                 connection.execute(
                     "INSERT OR IGNORE INTO users (user_id, email, display_name, password_salt, password_hash) "
-                    "VALUES (?, 'test@finsight.local', 'Test User', X'00', X'00')",
+                    "VALUES (?, 'test@budgetloom.local', 'Test User', X'00', X'00')",
                     (target_user,),
                 )
             connection.execute(
@@ -418,7 +418,7 @@ def import_transactions(
                 target_user = user_row["user_id"] if user_row else "default-user"
                 connection.execute(
                     "INSERT OR IGNORE INTO users (user_id, email, display_name, password_salt, password_hash) "
-                    "VALUES (?, 'test@finsight.local', 'Test User', X'00', X'00')",
+                    "VALUES (?, 'test@budgetloom.local', 'Test User', X'00', X'00')",
                     (target_user,),
                 )
             for _, row in normalized.iterrows():

@@ -1,4 +1,4 @@
-"""Offline machine-learning pipeline for FinSight AI.
+"""Offline machine-learning pipeline for BudgetLoom AI.
 
 Everything in this package runs outside the web app: it loads the public
 dataset, engineers features, splits the data, fits models and writes the

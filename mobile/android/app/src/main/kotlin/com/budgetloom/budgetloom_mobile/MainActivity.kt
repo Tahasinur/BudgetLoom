@@ -1,4 +1,4 @@
-package com.finsight.finsight_mobile
+package com.budgetloom.budgetloom_mobile
 
 import io.flutter.embedding.android.FlutterActivity
 

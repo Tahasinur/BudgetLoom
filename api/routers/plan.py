@@ -1,4 +1,4 @@
-"""Should I Buy This?, Budget Helper, Money Rules, Goals and the FinSight AI brief."""
+"""Should I Buy This?, Budget Helper, Money Rules, Goals and the BudgetLoom AI brief."""
 
 from __future__ import annotations
 
@@ -235,7 +235,7 @@ def archive_goal(goal_id: str, session: Session = Depends(current_session)) -> R
     return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
-# ---------------------------------------------------------------- FinSight AI
+# ---------------------------------------------------------------- BudgetLoom AI
 
 @router.get("/ai/brief")
 def brief(session: Session = Depends(current_session)) -> dict:

@@ -1,14 +1,14 @@
-import 'package:finsight_mobile/api/client.dart';
-import 'package:finsight_mobile/api/json.dart';
-import 'package:finsight_mobile/api/models.dart';
-import 'package:finsight_mobile/format.dart';
-import 'package:finsight_mobile/nav.dart';
+import 'package:budgetloom_mobile/api/client.dart';
+import 'package:budgetloom_mobile/api/json.dart';
+import 'package:budgetloom_mobile/api/models.dart';
+import 'package:budgetloom_mobile/format.dart';
+import 'package:budgetloom_mobile/nav.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('server address gets a scheme and loses trailing slashes', () {
     expect(ApiClient.normalizeServer('192.168.0.10:8000/'), 'http://192.168.0.10:8000');
-    expect(ApiClient.normalizeServer('https://finsight.example.com//'), 'https://finsight.example.com');
+    expect(ApiClient.normalizeServer('https://budgetloom.example.com//'), 'https://budgetloom.example.com');
     expect(ApiClient.normalizeServer('  '), ApiClient.defaultServer);
   });
 

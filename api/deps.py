@@ -13,7 +13,7 @@ from api.config import Settings
 from utils.auth import create_session, end_user_session, get_user_by_id, session_user_id
 from utils.data_loader import load_transactions
 
-SESSION_COOKIE = "finsight_session"
+SESSION_COOKIE = "budgetloom_session"
 
 
 def get_settings(request: Request) -> Settings:
@@ -21,7 +21,7 @@ def get_settings(request: Request) -> Settings:
 
 
 def _serializer(settings: Settings) -> URLSafeTimedSerializer:
-    return URLSafeTimedSerializer(settings.secret_key, salt="finsight-session")
+    return URLSafeTimedSerializer(settings.secret_key, salt="budgetloom-session")
 
 
 def issue_token(settings: Settings, user_id: str) -> str:

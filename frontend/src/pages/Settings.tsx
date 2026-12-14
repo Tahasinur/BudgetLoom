@@ -206,7 +206,7 @@ export function Settings() {
             </button>
           </div>
         </Card>
-        <Card title="Privacy" subtitle="FinSight stores your account, goals, preferences and transactions locally. It does not connect to banks or send transactions to a cloud service.">
+        <Card title="Privacy" subtitle="BudgetLoom stores your account, goals, preferences and transactions locally. It does not connect to banks or send transactions to a cloud service.">
           <a className={ui.button} href="/api/settings/export">
             <Icon name="download" /> Export my data
           </a>

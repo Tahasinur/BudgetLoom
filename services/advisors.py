@@ -1,4 +1,4 @@
-"""Planning tools (Should I Buy This?, Budget Helper, Money Rules, Goals, FinSight AI) for the API."""
+"""Planning tools (Should I Buy This?, Budget Helper, Money Rules, Goals, BudgetLoom AI) for the API."""
 
 from __future__ import annotations
 
@@ -353,7 +353,7 @@ def run_goal(frame: pd.DataFrame, *, goal_name: str, target_amount: float, curre
     }
 
 
-# ---------------------------------------------------------------- FinSight AI
+# ---------------------------------------------------------------- BudgetLoom AI
 
 def guidance_actions(triggered_rules: list[dict], purchase_run: dict | None, budget_run: dict | None, goal_run: dict | None) -> list[dict]:
     actions = [

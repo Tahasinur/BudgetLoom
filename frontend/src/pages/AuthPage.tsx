@@ -44,14 +44,14 @@ export function AuthPage({ mode }: { mode: "login" | "register" }) {
     <div className={styles.wrap}>
       <section className={styles.hero}>
         <div className={styles.brand}>
-          <span className={styles.logo}>F</span> FinSight AI
+          <span className={styles.logo}>F</span> BudgetLoom AI
         </div>
         <div>
           <div className={styles.eyebrow}>Personal finance, made explainable</div>
           <h1 className={styles.headline}>Make your next money decision with more context.</h1>
           <p className={styles.lead}>Bring your own transactions. See where your money goes, check a purchase before you make it, and plan budgets and goals with methods you can inspect.</p>
         </div>
-        <ol className={styles.steps} aria-label="How FinSight works">
+        <ol className={styles.steps} aria-label="How BudgetLoom works">
           {[
             ["Transactions", "Your account, your private ledger"],
             ["Models & algorithms", "Clustering, classifiers, search"],
@@ -72,7 +72,7 @@ export function AuthPage({ mode }: { mode: "login" | "register" }) {
         <form className={styles.form} onSubmit={onSubmit} noValidate>
           <div>
             <h2 className={styles.formTitle}>{isRegister ? "Create your account" : "Welcome back"}</h2>
-            <p className={ui.muted}>{isRegister ? "Your data stays on this FinSight installation." : "Sign in to your FinSight workspace."}</p>
+            <p className={ui.muted}>{isRegister ? "Your data stays on this BudgetLoom installation." : "Sign in to your BudgetLoom workspace."}</p>
           </div>
           {(localError || submit.isError) && <Notice kind="error">{localError ?? errorText(submit.error)}</Notice>}
           {isRegister && (
@@ -99,7 +99,7 @@ export function AuthPage({ mode }: { mode: "login" | "register" }) {
               </>
             ) : (
               <>
-                New to FinSight? <Link to="/register">Create an account</Link>
+                New to BudgetLoom? <Link to="/register">Create an account</Link>
               </>
             )}
           </p>

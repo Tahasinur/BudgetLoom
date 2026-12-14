@@ -79,7 +79,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     children: [
                       Icon(Icons.insights, size: 48, color: theme.colorScheme.primary),
                       const SizedBox(height: 12),
-                      Text('FinSight', textAlign: TextAlign.center, style: theme.textTheme.headlineMedium),
+                      Text('BudgetLoom', textAlign: TextAlign.center, style: theme.textTheme.headlineMedium),
                       const SizedBox(height: 4),
                       Text(
                         _register ? 'Create your account' : 'Sign in to your account',
@@ -89,7 +89,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       if (_register)
                         Padding(
                           padding: const EdgeInsets.only(top: 4),
-                          child: Text('Your data stays on this FinSight installation.',
+                          child: Text('Your data stays on this BudgetLoom installation.',
                               textAlign: TextAlign.center, style: theme.textTheme.bodySmall),
                         ),
                       const SizedBox(height: 28),
@@ -176,7 +176,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       const SizedBox(height: 12),
                       TextButton(
                         onPressed: _busy ? null : _toggleMode,
-                        child: Text(_register ? 'Already have an account? Sign in' : 'New to FinSight? Create an account'),
+                        child: Text(_register ? 'Already have an account? Sign in' : 'New to BudgetLoom? Create an account'),
                       ),
                     ],
                   ),

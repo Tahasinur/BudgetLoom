@@ -221,7 +221,7 @@ def export_data(session: Session = Depends(current_session)) -> Response:
     return Response(
         export_user_data(session.user_id, session.db_path),
         media_type="application/zip",
-        headers={"Content-Disposition": 'attachment; filename="finsight_my_data.zip"'},
+        headers={"Content-Disposition": 'attachment; filename="budgetloom_my_data.zip"'},
     )
 
 

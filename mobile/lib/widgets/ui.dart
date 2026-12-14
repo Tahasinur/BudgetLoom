@@ -1,4 +1,4 @@
-// Shared building blocks for the FinSight pages, mirroring frontend/src/components/ui.tsx.
+// Shared building blocks for the BudgetLoom pages, mirroring frontend/src/components/ui.tsx.
 
 import 'dart:typed_data';
 

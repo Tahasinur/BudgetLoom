@@ -120,7 +120,7 @@ function ImportPanel({ onDone }: { onDone: (count: number) => void }) {
 
   return (
     <div className={ui.stack}>
-      <p className={ui.muted}>Upload a CSV to append rows to your ledger. Standard FinSight files (date, type, category, amount, description) import directly; other bank exports can be mapped.</p>
+      <p className={ui.muted}>Upload a CSV to append rows to your ledger. Standard BudgetLoom files (date, type, category, amount, description) import directly; other bank exports can be mapped.</p>
       <Field label="CSV file">
         {(id) => (
           <input
@@ -139,10 +139,10 @@ function ImportPanel({ onDone }: { onDone: (count: number) => void }) {
       </Field>
       {inspect.isPending && <Loading label="Reading the file…" />}
       {inspect.isError && <Notice kind="error">{errorText(inspect.error)}</Notice>}
-      {info && info.standard && <Notice kind="success">Standard FinSight format detected · {info.rows.toLocaleString()} rows.</Notice>}
+      {info && info.standard && <Notice kind="success">Standard BudgetLoom format detected · {info.rows.toLocaleString()} rows.</Notice>}
       {info && !info.standard && mapping && (
         <>
-          <Notice>Custom format detected ({info.rows.toLocaleString()} rows). Match your columns to FinSight fields:</Notice>
+          <Notice>Custom format detected ({info.rows.toLocaleString()} rows). Match your columns to BudgetLoom fields:</Notice>
           <div className={ui.fieldRow}>
             {choose("date", info.columns)}
             {choose("amount", info.columns)}
@@ -223,7 +223,7 @@ export function Transactions() {
     <>
       <PageHeader
         title="Transactions"
-        caption="Your private ledger. Every page in FinSight reads from these rows."
+        caption="Your private ledger. Every page in BudgetLoom reads from these rows."
         actions={
           <>
             <button type="button" className={ui.button} onClick={() => setParams(showImport ? {} : { import: "1" })}>

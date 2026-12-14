@@ -1,6 +1,6 @@
-# Running FinSight AI for other people
+# Running BudgetLoom AI for other people
 
-FinSight AI is built as a single local installation: one FastAPI process, one SQLite file and the
+BudgetLoom AI is built as a single local installation: one FastAPI process, one SQLite file and the
 built React app. These notes cover running it on a laptop for a demo and on a small server.
 
 ## One-process run
@@ -27,16 +27,18 @@ Everyone on that network can then reach the app, so stop it when the demo ends.
 
 | Variable | Purpose | Default |
 |---|---|---|
-| `FINSIGHT_SECRET_KEY` | Signs the session cookie | Random key kept in the git-ignored `.finsight_secret` |
-| `FINSIGHT_DB_PATH` | SQLite file | `data/finwise_users.sqlite3` |
-| `FINSIGHT_ARTIFACTS_DIR` | Trained models | `artifacts/` |
-| `FINSIGHT_ADMIN_EMAIL` | Email that becomes an administrator when it signs in | none |
-| `FINSIGHT_SECURE_COOKIES` | Set to `1` when served over HTTPS | off |
+| `BUDGETLOOM_SECRET_KEY` | Signs the session cookie | Random key kept in the git-ignored `.budgetloom_secret` |
+| `BUDGETLOOM_DB_PATH` | SQLite file | `data/finwise_users.sqlite3` |
+| `BUDGETLOOM_ARTIFACTS_DIR` | Trained models | `artifacts/` |
+| `BUDGETLOOM_ADMIN_EMAIL` | Email that becomes an administrator when it signs in | none |
+| `BUDGETLOOM_SECURE_COOKIES` | Set to `1` when served over HTTPS | off |
+
+The project was called FinSight before. The old `FINSIGHT_*` names and the `.finsight_secret` file still work when the `BUDGETLOOM_*` ones are not set.
 
 ## Before real users
 
-- Put the app behind HTTPS (a reverse proxy such as Caddy or nginx) and set `FINSIGHT_SECURE_COOKIES=1`.
-- Set `FINSIGHT_SECRET_KEY` from a secret store instead of the local file.
+- Put the app behind HTTPS (a reverse proxy such as Caddy or nginx) and set `BUDGETLOOM_SECURE_COOKIES=1`.
+- Set `BUDGETLOOM_SECRET_KEY` from a secret store instead of the local file.
 - Keep the database outside the repository and back it up: copy the SQLite file while the app is stopped,
   or use `sqlite3 <db> ".backup <copy>"`.
 - Sessions live in the database (`user_sessions`). Deleting a row signs that device out.

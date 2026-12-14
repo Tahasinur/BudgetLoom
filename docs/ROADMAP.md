@@ -1,6 +1,6 @@
 # Roadmap and status
 
-The one place to see how far FinSight AI has come and what to pick up next.
+The one place to see how far BudgetLoom AI has come and what to pick up next.
 What changed in each push is in [CHANGELOG.md](CHANGELOG.md); method and results are in [REPORT.md](REPORT.md).
 
 **Last updated:** 2026-12-09
@@ -58,7 +58,7 @@ Phases follow the project proposal.
 - ✅ Friedman and Nemenyi tests · ✅ Cluster-feature ablation · ✅ SHAP and permutation importance for every model
 
 ### E. API
-- ✅ FastAPI routers · ✅ Server-side sessions · ✅ Services layer · ✅ Bug fixes · ✅ FinSight rename
+- ✅ FastAPI routers · ✅ Server-side sessions · ✅ Services layer · ✅ Bug fixes · ✅ BudgetLoom rename
 
 ### F. Web app
 - ✅ React and Vite app · ✅ Every tool in the sidebar · ✅ Model Lab · ✅ Streamlit retired · ✅ Report and notebook
@@ -111,7 +111,7 @@ python -m ml.train        # roughly half an hour on a 12-core laptop
 ```
 
 The training script downloads its datasets. If the MoneyData download is refused, see the README.
-For the Model Lab, set `$env:FINSIGHT_ADMIN_EMAIL` to your email before `.\start.ps1`.
+For the Model Lab, set `$env:BUDGETLOOM_ADMIN_EMAIL` to your email before `.\start.ps1`.
 
 ### Before you push
 

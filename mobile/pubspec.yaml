@@ -1,5 +1,5 @@
-name: finsight_mobile
-description: FinSight AI mobile app (Flutter MVP) for the FastAPI backend.
+name: budgetloom_mobile
+description: BudgetLoom AI mobile app (Flutter MVP) for the FastAPI backend.
 publish_to: "none"
 version: 0.1.0+1
 

@@ -70,8 +70,8 @@ export function AdminConsole() {
       <Section title="Admin role setup">
         <details className={ui.details}>
           <summary>How to make an account an administrator</summary>
-          <p className={ui.muted}>Set FINSIGHT_ADMIN_EMAIL before registering the first administrator, or set it and sign in with that email. Never expose admin creation in public sign-up.</p>
-          <pre style={{ background: "var(--subtle)", padding: 12, borderRadius: 8, overflowX: "auto" }}>$env:FINSIGHT_ADMIN_EMAIL = 'admin@example.com'</pre>
+          <p className={ui.muted}>Set BUDGETLOOM_ADMIN_EMAIL before registering the first administrator, or set it and sign in with that email. Never expose admin creation in public sign-up.</p>
+          <pre style={{ background: "var(--subtle)", padding: 12, borderRadius: 8, overflowX: "auto" }}>$env:BUDGETLOOM_ADMIN_EMAIL = 'admin@example.com'</pre>
         </details>
       </Section>
     </>

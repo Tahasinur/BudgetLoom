@@ -35,7 +35,7 @@ def _warm_up(settings: Settings) -> None:
 
 @asynccontextmanager
 async def _lifespan(app: FastAPI):
-    threading.Thread(target=_warm_up, args=(app.state.settings,), name="finsight-warm-up", daemon=True).start()
+    threading.Thread(target=_warm_up, args=(app.state.settings,), name="budgetloom-warm-up", daemon=True).start()
     yield
 
 
@@ -54,7 +54,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     if settings.test_accounts_file is not None:
         ensure_local_test_accounts(settings.test_accounts_file, settings.db_path)
 
-    app = FastAPI(title="FinSight AI API", version="1.0.0", docs_url="/api/docs", openapi_url="/api/openapi.json", lifespan=_lifespan)
+    app = FastAPI(title="BudgetLoom AI API", version="1.0.0", docs_url="/api/docs", openapi_url="/api/openapi.json", lifespan=_lifespan)
     app.add_middleware(GZipMiddleware, minimum_size=1000)
     app.state.settings = settings
     for router in (auth.router, account.router, transactions.router, insights.router, plan.router, admin.router):

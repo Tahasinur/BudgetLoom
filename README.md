@@ -1,6 +1,6 @@
-# FinSight AI
+# BudgetLoom AI
 
-FinSight AI is a university AI laboratory project for personal finance workflows. It includes local accounts, per-account ledgers, data processing, a dashboard, a Risk Score model, spending segments, description categorisation, unusual-spend flags, an affordability check, a CSP budget optimizer, an IF-THEN rule engine, A* goal planning and an admin Model Lab.
+BudgetLoom AI is a university AI laboratory project for personal finance workflows. It includes local accounts, per-account ledgers, data processing, a dashboard, a Risk Score model, spending segments, description categorisation, unusual-spend flags, an affordability check, a CSP budget optimizer, an IF-THEN rule engine, A* goal planning and an admin Model Lab.
 
 **Team:** [docs/ROADMAP.md](docs/ROADMAP.md) has the status and next tasks, [docs/CHANGELOG.md](docs/CHANGELOG.md) what changed, [docs/REPORT.md](docs/REPORT.md) the method and results, [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) how to run it for other people and [docs/BUY_ADVISOR.md](docs/BUY_ADVISOR.md) how a purchase verdict is decided.
 
@@ -8,7 +8,7 @@ FinSight AI is a university AI laboratory project for personal finance workflows
 
 Python 3.10 or newer and Node.js 20 or newer are required.
 
-FinSight now runs as a FastAPI backend (`api/`) with a React frontend (`frontend/`: React + Vite + TypeScript, React Router, TanStack Query, Recharts, CSS modules). Business logic shared by both lives in `services/`. The earlier Streamlit app was retired; it is kept on the `FinSight_streamlit` branch.
+BudgetLoom now runs as a FastAPI backend (`api/`) with a React frontend (`frontend/`: React + Vite + TypeScript, React Router, TanStack Query, Recharts, CSS modules). Business logic shared by both lives in `services/`. The earlier Streamlit app was retired; it is kept on the `FinSight_streamlit` branch.
 
 ```powershell
 python -m venv .venv
@@ -47,8 +47,8 @@ Single server: run `npm run build` in `frontend/`, then start uvicorn as above a
 
 Configuration:
 
-- `FINSIGHT_SECRET_KEY` signs the session cookie. Without it, a random key is created once in the git-ignored `.finsight_secret` file.
-- `FINSIGHT_DB_PATH` overrides the SQLite database (default: `utils/paths.py`).
+- `BUDGETLOOM_SECRET_KEY` signs the session cookie. Without it, a random key is created once in the git-ignored `.budgetloom_secret` file.
+- `BUDGETLOOM_DB_PATH` overrides the SQLite database (default: `utils/paths.py`).
 
 
 To run the automated test suite:
@@ -59,7 +59,7 @@ pytest tests/ -v
 
 Frontend tests and type-check: `cd frontend; npm test; npm run typecheck`.
 
-To bootstrap an administrator, set `FINSIGHT_ADMIN_EMAIL` before registering that email, for example `$env:FINSIGHT_ADMIN_EMAIL = 'admin@example.com'` in PowerShell. Public registration cannot choose an admin role.
+To bootstrap an administrator, set `BUDGETLOOM_ADMIN_EMAIL` before registering that email, for example `$env:BUDGETLOOM_ADMIN_EMAIL = 'admin@example.com'` in PowerShell. Public registration cannot choose an admin role.
 
 On macOS or Linux, activate the environment with `source .venv/bin/activate`.
 
@@ -80,7 +80,7 @@ The sidebar groups every page into sections (`frontend/src/nav.ts`). In React ea
 | Plan & decide | Budget Helper | `budget` | CSP budget search |
 | Plan & decide | Money Rules | `rules` | Rule engine |
 | Plan & decide | Goals | `goals` | A* goal planner |
-| FinSight AI | FinSight AI | `ai` | Brief combining the latest tool runs |
+| BudgetLoom AI | BudgetLoom AI | `ai` | Brief combining the latest tool runs |
 | Account | Settings / Profile | `settings`, `profile` | Preferences, categories, data export, account |
 | Admin | Admin Console / Model Lab | `admin`, `model-evaluation` | Administrators only |
 
@@ -137,7 +137,7 @@ Supported base income categories are Salary, Freelance, Investment, Gift, Loan, 
 
 ## Future work: more stakeholder roles
 
-FinSight has two roles today: `user` (a personal account) and `admin` (Admin Console and Model Lab). Other stakeholders are planned but not built:
+BudgetLoom has two roles today: `user` (a personal account) and `admin` (Admin Console and Model Lab). Other stakeholders are planned but not built:
 
 | Role | What it would allow |
 |---|---|

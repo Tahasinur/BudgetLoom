@@ -1,4 +1,4 @@
-# FinSight React frontend — UI/UX audit
+# BudgetLoom React frontend — UI/UX audit
 
 Date: 2026-12-08 · Method: ui-ux-pro-max (priority rules 1→10) · Code: `frontend/` on `FinSight_React+FastApi`
 Tested live at 1024×768 desktop and 375×812 mobile, signed in as a local test account with the example ledger loaded.
@@ -10,7 +10,7 @@ Not to be confused with `PAGE_ANALYSIS_AND_OPTIMIZATION.md`, which covers the le
 
 A solid base. The teal token system, CSS modules, labelled form fields, focus ring, `aria-pressed` segmented control and labelled icon buttons are all good. The problems are mostly **first-run experience, mobile data views, and contrast and size details**, plus a few chart-legibility issues. No rewrite is needed. Fix in place.
 
-Keep the teal brand. The skill's generic fintech palette (gold and purple on dark) doesn't fit FinSight's established identity. Its **pattern** advice does apply: app shell, KPI strip, filterable table with a detail panel.
+Keep the teal brand. The skill's generic fintech palette (gold and purple on dark) doesn't fit BudgetLoom's established identity. Its **pattern** advice does apply: app shell, KPI strip, filterable table with a detail panel.
 
 ---
 
@@ -53,7 +53,7 @@ Keep the teal brand. The skill's generic fintech palette (gold and purple on dar
 | 18 | 16 nav items in 6 groups, 4 of them flagged "not connected". This is a long list with a lot of unfinished-feature noise. | Collapse the Insights placeholders under one "Insights (preview)" group, or move preview pages below the working ones. |
 | 19 | The Overview KPI grid goes to 2×2 at 1024px with a large hero, so the charts start below the fold. | At ≥1024px use a compact KPI strip (4 across, smaller hero); keep the large hero only on mobile. |
 | 20 | The Cash flow bar chart shows 12 months with data in only 4: thin bars crowded to the right. | Trim the x-axis to months with data (or the last 6), and widen bars (`barCategoryGap`). |
-| 21 | Spending Profile, Should I Buy and FinSight AI all repeat the same 4 KPI cards (income, spending, savings rate, pattern). | Make one shared `KpiStrip` component and show it once per page, compactly. Each page should lead with its own job (e.g. the purchase form first on "Should I Buy"). |
+| 21 | Spending Profile, Should I Buy and BudgetLoom AI all repeat the same 4 KPI cards (income, spending, savings rate, pattern). | Make one shared `KpiStrip` component and show it once per page, compactly. Each page should lead with its own job (e.g. the purchase form first on "Should I Buy"). |
 | 22 | Body text is 15px. | Use 16px for the base and inputs (this also stops iOS zooming into inputs). |
 | 23 | 75 inline `style={{…}}` uses and 9 raw hex values in page and component TSX. | Move them into module classes and tokens so theming and dark mode stay possible. |
 | 24 | No dark mode. | Optional: the tokens are already centralised, so add a `[data-theme="dark"]` token set. |

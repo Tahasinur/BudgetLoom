@@ -7,7 +7,7 @@ from utils.auth import authenticate_user, initialize_auth_store
 from utils.test_accounts import ensure_local_test_accounts, sample_ledger, _transaction_count, _user_id_for
 
 TODAY = date(2026, 12, 10)
-ACCOUNT = {"email": "qa@finsight.test", "display_name": "QA", "password": "a-long-test-pass", "sample_transactions": True}
+ACCOUNT = {"email": "qa@budgetloom.test", "display_name": "QA", "password": "a-long-test-pass", "sample_transactions": True}
 
 
 def _setup(tmp_path, accounts):
