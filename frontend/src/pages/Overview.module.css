@@ -1,0 +1,605 @@
+/* Overview dashboard: stat strip + hatched cash-flow chart, balance radar, savings rate with
+   compact dot-matrix weekday cards, recent transactions, gradient insight card. */
+
+.note {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ---------------------------------------------------------------- Layout */
+
+.rowTop,
+.rowMiddle {
+  display: grid;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+/* A notice placed between rows gets the same spacing as a row. */
+.rowNotice {
+  margin-top: 16px;
+}
+
+.rowTop {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+
+.rowMiddle {
+  /* Left: savings rate + two compact weekday cards; right: recent transactions + insights. */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+}
+
+.stack {
+  display: grid;
+  gap: 16px;
+  align-content: stretch; /* when shorter than the pair, cards grow evenly so bottoms line up */
+  min-width: 0;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 16px;
+  align-self: start; /* never stretched by a taller left column */
+  min-width: 0;
+}
+
+/* Right column: insights fills whatever height goals leave over. */
+.side {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 16px;
+  min-width: 0;
+}
+
+.side .insight {
+  min-height: 0;
+  gap: 18px;
+}
+
+.side .insightBig {
+  font-size: clamp(52px, 4.6vw, 76px);
+}
+
+@media (max-width: 1180px) {
+  .rowTop {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rowMiddle {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Tablet: recent sits beside the stack, insights spans the row below. */
+  .pair {
+    display: contents;
+  }
+
+  .rowMiddle .recent {
+    align-self: start;
+  }
+
+  /* Tablet: insights and goals share a full-width row below. */
+  .side {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+  }
+}
+
+@media (max-width: 720px) {
+  .rowMiddle,
+  .side {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------------------------------------------------------------- Cash flow */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+  margin: 0 -24px 8px;
+}
+
+.stat {
+  padding: 14px 24px 16px;
+  border-left: 1px solid var(--line-soft);
+  min-width: 0;
+}
+
+.stat:first-child {
+  border-left: 0;
+}
+
+.statLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.statSwatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(135deg, var(--bar) 0 2px, color-mix(in srgb, var(--bar) 45%, white) 2px 4px);
+}
+
+.statValue {
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.statDim .statLabel,
+.statDim .statValue {
+  color: var(--faint);
+}
+
+.statHint {
+  margin-top: 8px;
+  min-height: 30px;
+  display: flex;
+  align-items: center;
+}
+
+@media (max-width: 760px) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stat {
+    padding: 14px 18px;
+  }
+
+  .statValue {
+    font-size: 24px;
+  }
+
+  .stat:nth-child(3) {
+    border-left: 0;
+  }
+
+  .stat:nth-child(n + 3) {
+    border-top: 1px solid var(--line-soft);
+  }
+}
+
+.chart {
+  height: 290px;
+  margin-top: 12px;
+}
+
+.chartEmpty {
+  color: var(--muted);
+  font-size: 14px;
+  padding: 48px 0;
+  text-align: center;
+}
+
+.tip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  background: color-mix(in srgb, var(--surface-raised) 94%, transparent);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--line-soft);
+  border-radius: 999px;
+  box-shadow: var(--shadow-pop);
+  padding: 7px 14px;
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.tip strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.tipSep {
+  color: var(--line);
+  margin: 0 6px;
+}
+
+/* ---------------------------------------------------------------- Balance */
+
+.balanceRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.balance {
+  font-size: clamp(40px, 4.4vw, 56px);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.balanceRow + .note {
+  margin-top: 10px;
+}
+
+.rule {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 22px 0 18px;
+}
+
+.breakdownHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-weight: 500;
+  margin-bottom: 14px;
+}
+
+.breakdown {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.breakdownLine {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+  font-size: 15px;
+  color: var(--ink-3);
+}
+
+.breakdownLine strong {
+  color: var(--ink);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------- Savings trend */
+
+.trendChart {
+  height: 300px;
+}
+
+/* ---------------------------------------------------------------- Dot-matrix cards */
+
+.mini {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.mini .miniBody {
+  margin-top: auto; /* when the stack stretches, keep value + dots at the bottom */
+  padding-top: 10px;
+}
+
+.miniHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.miniTitle {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+
+.miniBody {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.miniValue {
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 4px;
+}
+
+.miniVersus {
+  color: var(--ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.recent {
+  min-width: 0;
+}
+
+.dots {
+  --dot: #86efac;
+  --dot-peak: #16a34a;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  height: 62px;
+}
+
+.dotsBlue {
+  --dot: #93c5fd;
+  --dot-peak: #2563eb;
+}
+
+.dotCol {
+  display: grid;
+  grid-template-columns: repeat(2, 9px);
+  gap: 3px;
+  direction: rtl; /* fill from the bottom-right like the reference */
+  align-content: end;
+}
+
+.dotCol span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--dot);
+}
+
+.dotPeak span {
+  background: var(--dot-peak);
+}
+
+.dotEmpty span {
+  background: var(--line);
+}
+
+.dotsCompact {
+  gap: 6px;
+  height: 40px;
+  flex: none;
+}
+
+.dotsCompact .dotCol {
+  grid-template-columns: repeat(2, 6px);
+  gap: 2px;
+}
+
+.dotsCompact .dotCol span {
+  width: 6px;
+  height: 6px;
+}
+
+/* ---------------------------------------------------------------- Insight card */
+
+.insight {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  min-height: 360px;
+  padding: 22px 24px 24px;
+  border-radius: var(--radius-lg);
+  color: #fff;
+  background:
+    radial-gradient(70% 60% at 95% 0%, #fb923c 0%, transparent 70%),
+    radial-gradient(60% 55% at 60% 18%, #f472b6 0%, transparent 70%),
+    radial-gradient(90% 70% at 0% 100%, #0f172a 0%, transparent 70%),
+    linear-gradient(160deg, #c2410c 0%, #be185d 30%, #1d4ed8 65%, #0b1e4a 100%);
+  box-shadow: var(--shadow);
+}
+
+/* Film grain + a soft light sweep, like the reference's textured card. */
+.insight::before,
+.insight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.insight::before {
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  opacity: 0.22;
+  mix-blend-mode: overlay;
+}
+
+.insight::after {
+  background: linear-gradient(115deg, transparent 40%, rgb(255 255 255 / 0.22) 52%, transparent 64%);
+}
+
+.insightChip {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  background: rgb(255 255 255 / 0.16);
+  border: 1px solid rgb(255 255 255 / 0.3);
+  backdrop-filter: blur(10px);
+}
+
+.insightBig {
+  font-size: clamp(64px, 7vw, 96px);
+  font-weight: 400;
+  letter-spacing: -0.06em;
+  line-height: 0.95;
+  font-variant-numeric: tabular-nums;
+}
+
+.insightHeadline {
+  color: #fff;
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin-top: 14px;
+  max-width: 22ch;
+}
+
+.insightText {
+  margin-top: 10px;
+  font-size: 14px;
+  color: rgb(255 255 255 / 0.85);
+  max-width: 40ch;
+}
+
+.insightTrack {
+  margin-top: 20px;
+  height: 3px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.25);
+  overflow: hidden;
+}
+
+.insightTrack div {
+  height: 100%;
+  border-radius: inherit;
+  background: #fff;
+}
+
+/* ---------------------------------------------------------------- Recent & goals */
+
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line-soft);
+}
+
+.row:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.initial {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--frame);
+  border: 1px solid var(--line);
+  color: var(--ink-3);
+  flex: none;
+}
+
+.initialIn {
+  background: var(--positive-soft);
+  border-color: var(--positive-line);
+  color: var(--positive-text);
+}
+
+.rowText {
+  min-width: 0;
+  flex: 1;
+}
+
+.rowName {
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rowMeta {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.amountIn,
+.amountOut {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.amountIn {
+  color: var(--positive);
+}
+
+.amountOut {
+  color: var(--ink);
+}
+
+.goalsCard {
+  padding: 18px 20px;
+}
+
+.goalsHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.goalsLink {
+  min-height: 32px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+.goal {
+  padding: 10px 0;
+  border-top: 1px solid var(--line-soft);
+}
+
+.goalsHead + .goal {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.goalHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.goalPercent {
+  font-size: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.goalsMore {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.goalsMore:hover {
+  color: var(--ink);
+}

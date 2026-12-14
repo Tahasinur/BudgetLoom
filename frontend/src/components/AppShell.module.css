@@ -1,0 +1,360 @@
+/* App frame: a soft rounded sheet on a grey canvas, top bar with pill navigation. */
+
+.frame {
+  margin: 16px;
+  min-height: calc(100vh - 32px);
+  background: var(--frame);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--edge);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 30px 60px -30px rgb(0 0 0 / 0.18);
+  padding: 22px clamp(16px, 3vw, 40px) 56px;
+}
+
+.skip {
+  position: absolute;
+  left: 24px;
+  top: -60px;
+  z-index: 100;
+  background: var(--primary);
+  color: var(--on-primary);
+  padding: 10px 16px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.skip:focus {
+  top: 24px;
+}
+
+/* ---------------------------------------------------------------- Top bar */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: var(--content-max);
+  margin: 0 auto 36px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ink);
+  flex: none;
+}
+
+.logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  box-shadow: 0 4px 12px -4px rgb(4 120 87 / 0.6);
+}
+
+.brandName {
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.brandName span {
+  color: var(--faint);
+  font-weight: 500;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0 auto;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 14.5px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.pill:hover {
+  background: var(--control);
+  color: var(--ink);
+}
+
+.pillActive {
+  composes: pill;
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.15) inset, 0 6px 14px -6px rgb(0 0 0 / 0.55);
+}
+
+.pillActive:hover {
+  background: var(--primary-hover);
+  color: var(--on-primary);
+}
+
+.chevron {
+  opacity: 0.7;
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+
+/* ---------------------------------------------------------------- Menus */
+
+.menu {
+  position: relative;
+}
+
+.panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 50;
+  min-width: 290px;
+  padding: 6px;
+  background: var(--surface-raised);
+  border: 1px solid var(--line-soft);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 2px;
+  animation: pop 0.14s ease-out;
+}
+
+.panelEnd {
+  left: auto;
+  right: 0;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.item:hover {
+  background: var(--frame);
+  color: var(--ink);
+}
+
+.itemActive {
+  composes: item;
+  background: var(--frame);
+  color: var(--ink);
+}
+
+.itemIcon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: var(--frame);
+  border: 1px solid var(--line-soft);
+  color: var(--ink-3);
+  flex: none;
+}
+
+.previewTag {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--info-soft);
+  color: var(--info-text);
+}
+
+.who {
+  padding: 10px 10px 8px;
+  border-bottom: 1px solid var(--line-soft);
+  margin-bottom: 4px;
+}
+
+.whoName {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.whoRole {
+  font-size: 12.5px;
+  color: var(--muted);
+  text-transform: capitalize;
+}
+
+/* ---------------------------------------------------------------- Avatar */
+
+.avatarButton {
+  border: 0;
+  padding: 2px;
+  border-radius: 50%;
+  cursor: pointer;
+  background: conic-gradient(from 200deg, #f59e0b, #e8388a, #7c3aed, #2563eb, #10b981, #f59e0b);
+  display: grid;
+}
+
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--frame);
+  background: var(--brand-100);
+  color: var(--brand-900);
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 600;
+  overflow: hidden;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------------------------------------------------------------- Mobile */
+
+.themeButton,
+.menuButton,
+.closeButton {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.menuButton {
+  display: none;
+}
+
+.themeButton:hover,
+.menuButton:hover,
+.closeButton:hover {
+  background: var(--control);
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgb(12 12 13 / 0.3);
+  backdrop-filter: blur(2px);
+}
+
+.drawer {
+  position: fixed;
+  z-index: 70;
+  top: 10px;
+  right: 10px;
+  bottom: 10px;
+  width: min(340px, calc(100vw - 20px));
+  overflow-y: auto;
+  background: var(--surface-raised);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+  padding: 16px 12px 20px;
+  animation: slide 0.2s ease-out;
+}
+
+@keyframes slide {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+}
+
+.drawerHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px 8px;
+}
+
+.drawerTitle {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  padding: 16px 10px 6px;
+}
+
+.main {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  outline: none;
+}
+
+@media (max-width: 1080px) {
+  .nav {
+    display: none;
+  }
+
+  .menuButton {
+    display: grid;
+  }
+
+  .tools {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .frame {
+    margin: 0;
+    min-height: 100vh;
+    border-radius: 0;
+    border: 0;
+    padding: 14px 16px 40px;
+  }
+
+  .topbar {
+    margin-bottom: 24px;
+  }
+
+  .tools .menu {
+    display: none;
+  }
+}

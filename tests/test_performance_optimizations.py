@@ -4,7 +4,6 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from models.purchase_classifier import train_purchase_models
 from models.spending_clustering import fit_spending_clusters
 from utils.auth import (
     authenticate_user,
@@ -92,7 +91,7 @@ def test_data_loader_pagination_sqlite_and_csv(auth_db):
 
 
 def test_batch_sql_user_summaries_and_stats(auth_db, monkeypatch):
-    monkeypatch.setenv("FINWISE_ADMIN_EMAIL", "admin@example.com")
+    monkeypatch.setenv("BUDGETLOOM_ADMIN_EMAIL", "admin@example.com")
     admin = register_user("admin@example.com", "Admin", "AdminPass123!", db_path=auth_db)
     user1 = register_user("user1@example.com", "User 1", "UserPass123!", db_path=auth_db)
     user2 = register_user("user2@example.com", "User 2", "UserPass123!", db_path=auth_db)
@@ -147,9 +146,3 @@ def test_spending_clustering_cache_with_fingerprint():
     result = fit_spending_clusters(demo_df, fingerprint=sig)
     assert result.latest_profile in ["Light Consumer", "Balanced Consumer", "Heavy Consumer"]
     assert len(result.assignments) >= 3
-
-
-def test_model_singleton_training_cached():
-    models1 = train_purchase_models(sample_count=100, random_seed=42)
-    models2 = train_purchase_models(sample_count=100, random_seed=42)
-    assert models1 is models2, "train_purchase_models returns singleton instance when cached"

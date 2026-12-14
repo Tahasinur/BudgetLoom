@@ -23,3 +23,24 @@ data/user_data/*
 .idea/
 .DS_Store
 Thumbs.db
+
+# Downloaded and derived datasets (rebuilt by `python -m ml.data`)
+data/raw/
+data/processed/
+artifacts/
+
+# Local API session-signing key (api/config.py)
+.budgetloom_secret
+.finsight_secret
+LOCAL_TEST_ACCOUNTS.json
+
+# React app
+frontend/node_modules/
+frontend/dist/
+frontend/*.tsbuildinfo
+
+# Generated model outputs (rebuilt by ml/clustering.py)
+artifacts/
+
+# Local Claude Code config
+.claude/
